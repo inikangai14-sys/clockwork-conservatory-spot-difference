@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Conservatory — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23b7791f'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23fff6dd'/%3E%3Ccircle cx='38' cy='50' r='7' fill='%2343310d'/%3E%3Ccircle cx='62' cy='50' r='7' fill='%2343310d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <canvas id="mascot" width="92" height="92" aria-label="Professor Bramble the owl"></canvas>
+      <div id="brand-text">
+        <h1>The Clockwork Conservatory</h1>
+        <p id="tagline">Spot the difference · 6 hand-built scenes · Rush &amp; Zen</p>
+      </div>
+      <div id="speech">Two pictures, a dozen little lies. Find them all!</div>
+    </div>
+    <div id="mode-switch" role="group" aria-label="Game mode">
+      <button id="mode-rush" class="mode-btn active" type="button">⏱ Rush<span>beat the clock</span></button>
+      <button id="mode-zen" class="mode-btn" type="button">🍃 Zen<span>no timer, just looking</span></button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div id="level-label">Scene 4 · Clockwork Conservatory</div>
+    <div id="counter">5 of 12 found · 7 to go</div>
+    <div id="timer-wrap">
+      <div id="timer-label">1:24</div>
+      <div id="timer-track"><div id="timer-bar"></div></div>
+    </div>
+    <div id="streak">🔥 streak ×3</div>
+    <div id="score">Score 1,850</div>
+    <div id="hud-buttons">
+      <button id="hint-btn" type="button">💡 Hint <b id="hint-count">3</b></button>
+      <button id="loupe-btn" type="button" class="active">🔍 Loupe</button>
+      <button id="menu-btn" type="button">☰ Scenes</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left-wrap">
+      <canvas id="panel-left" width="590" height="540"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel" id="panel-right-wrap">
+      <canvas id="panel-right" width="590" height="540"></canvas>
+      <figcaption>The twin — something changed…</figcaption>
+    </figure>
+    <canvas id="loupe" width="190" height="190" hidden></canvas>
+
+    <section id="level-select" hidden>
+      <h2>Choose your scene</h2>
+      <p id="level-select-sub">Six rooms of the conservatory, 8 to 15 differences each. Rush races the clock; Zen never hurries you.</p>
+      <div id="level-grid"></div>
+    </section>
+
+    <section id="win-card" hidden>
+      <div id="win-stars">★★★</div>
+      <h2 id="win-title">Every lie found!</h2>
+      <p id="win-stats">Time 2:11 · Best streak ×6 · Score 4,320</p>
+      <div id="win-buttons">
+        <button id="win-next" type="button">Next scene →</button>
+        <button id="win-replay" type="button">Play again</button>
+        <button id="win-menu" type="button">All scenes</button>
+      </div>
+    </section>
+
+    <section id="lose-card" hidden>
+      <h2>The clock wins this round</h2>
+      <p id="lose-stats">You found 9 of 12 before time ran out.</p>
+      <div id="lose-buttons">
+        <button id="lose-retry" type="button">Try again</button>
+        <button id="lose-zen" type="button">Switch to Zen 🍃</button>
+        <button id="lose-menu" type="button">All scenes</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <span>Click either picture where they differ</span>
+    <span class="dot">·</span><span><kbd>H</kbd> hint</span>
+    <span class="dot">·</span><span><kbd>M</kbd> magnifier loupe</span>
+    <span class="dot">·</span><span><kbd>Esc</kbd> scenes</span>
+    <span class="dot">·</span><span>Wrong clicks cost 5 seconds in Rush</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
